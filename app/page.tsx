@@ -37,8 +37,8 @@ export default function Home() {
 
       const blob = await response.blob();
       setResult(URL.createObjectURL(blob));
-    } catch (err: any) {
-      setError(err.message || "处理失败，请重试");
+    } catch (err: unknown) {
+      setError((err as Error).message || "处理失败，请重试");
     } finally {
       setLoading(false);
     }
